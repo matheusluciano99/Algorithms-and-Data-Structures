@@ -62,7 +62,21 @@ impl HuffmanTree {
 
 
     fn build_code_dict(&self) -> HashMap<char, String> {
-        todo!()
+        let mut codes:HashMap<char, String> = HashMap::new();
+
+        fn percorrer(no:Option<&HuffmanTreeNode>, caminho: String, codes:&mut HashMap<char, String>){
+            if let Some(no_atual) = no {
+                if let Some(letra) = no_atual.value{
+                    codes.insert(letra, caminho);
+                    return;
+                }
+
+                percorrer(no_atual.left.as_deref(), caminho.clone() + "0", codes);
+                percorrer(no_atual.right.as_deref(), caminho.clone() + "1", codes);
+            }
+        }
+        percorrer(self.root.as_deref(), String::new(), &mut codes);
+        codes
     }
 
     fn encode(&self, text: &str) -> String {
@@ -72,4 +86,12 @@ impl HuffmanTree {
     fn decode(&self, encoded_text: &str) -> String {
         todo!()
     }
+}
+
+#[test]
+fn test_build_code_dict(){
+    let tree = HuffmanTree::from_text("aab");
+    let expected = HashMap::from([('b', "0".to_string()), ('a', "1".to_string())]);
+
+    assert_eq!(tree.codes, expected)
 }
