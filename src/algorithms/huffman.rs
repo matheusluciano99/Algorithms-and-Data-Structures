@@ -80,7 +80,15 @@ impl HuffmanTree {
     }
 
     fn encode(&self, text: &str) -> String {
-        todo!()
+        
+        let mut saida = String::new();
+        
+        for char in text.chars() {
+            if let Some(code) = self.codes.get(&char){
+                saida.push_str(&code);
+            }
+        }
+        saida
     }
 
     fn decode(&self, encoded_text: &str) -> String {
