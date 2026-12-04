@@ -92,7 +92,34 @@ impl HuffmanTree {
     }
 
     fn decode(&self, encoded_text: &str) -> String {
-        todo!()
+        
+        let mut saida = String::new();
+        let mut atual = &self.root;
+
+        for bit in encoded_text.chars(){
+            if bit == '0' {
+                if let Some(no) = atual {
+                    atual = &no.left;
+                }
+            }
+            else if bit == '1' {
+                if let Some(no) = atual {
+                    atual = &no.right;
+                }
+            }
+
+            if let Some(no) = atual {
+                if no.left.is_none() && no.right.is_none(){
+                    if let Some(letra) = no.value{
+                        saida.push(letra);
+                    }
+                    atual = &self.root;
+                }
+            }
+
+        }
+        
+        saida
     }
 }
 
@@ -102,4 +129,13 @@ fn test_build_code_dict(){
     let expected = HashMap::from([('b', "0".to_string()), ('a', "1".to_string())]);
 
     assert_eq!(tree.codes, expected)
+}
+
+#[test]
+fn test_encode_decode(){
+    let tree = HuffmanTree::from_text("banana");
+    let bits = tree.encode("banana");
+
+    assert_eq!(bits, "001011011");
+    assert_eq!(tree.decode(&bits), "banana");
 }
